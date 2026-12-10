@@ -91,6 +91,25 @@ The **CUSTOM** tab in VIA lists DPI, Sniping and Drag-scroll keys. The source co
 
 ![The custom keys listed by the VIA definition](images/via-06-custom-keys.png)
 
+### Changing the lighting from the keyboard
+
+The **Lighting** menu changes the lighting from VIA. To change it from the keyboard itself, put lighting keys on a layer from the **LIGHTING** tab of the key list. They also work on a knob.
+
+| Keys | Do they work? |
+|---|---|
+| Toggle, Mode +/−, Hue +/−, Saturation +/−, Brightness +/−, Effect speed +/− | Yes. Changes are saved on the keyboard. |
+| Effect presets (Plain, Breathe, Rainbow, Swirl, Snake, Knight, Xmas, Gradient) | May not respond. They belong to QMK's older RGB underglow feature, and this board has per-key RGB. Use Mode +/− instead. |
+| Backlight keys (`BL_…`) | No. The board has per-key RGB, not a single-colour backlight. |
+
+### Tips
+
+- **The Lighting menu is missing.** VIA shows it only when the loaded definition has a lighting section. Load `dilemma_4x6_4.json` from this folder again in the **Design** tab, then refresh the page.
+- **Dragging with the trackpad.** Tapping clicks but can't hold the button down. Put a **Mouse 1** (left button) key on a layer and hold it while you move your finger on the trackpad.
+- **Different knob actions per layer.** Each layer has its own knob settings. For example, the knobs could scroll on the base layer, change the volume on a second layer and set the brightness on a lighting layer.
+- **Shortcuts without macros.** The **Any** key in the **SPECIAL** tab accepts QMK keycodes such as `C(KC_T)` (Ctrl+T) or `C(S(KC_TAB))` (Ctrl+Shift+Tab). This works on keys and knobs and doesn't use up one of the 16 macros.
+- **Stuck on a layer.** Tap-toggle layer keys (`TT(n)`) lock their layer after five quick taps, and five more taps unlock it. If the same position on that layer holds a different key, you can't unlock it from the keyboard. Leave that position transparent (`▽`). Unplugging the keyboard always resets the layers.
+- **Bootloader key.** A `QK_BOOT` key is handy for flashing, but one accidental press stops the keyboard until you flash it or replug it. Put it on a layer position you won't hit by mistake.
+
 ## Default keymap
 
 The pictures show the default layers. `MO(1)` and `MO(2)` are the thumb keys next to Space and Enter: hold one to use that layer. `▽` means "same as the layer below".
@@ -181,4 +200,5 @@ The `readme.md` inside `dilemma.7z` describes a different keyboard (kafkasplit);
 | Trackpad | Cirque Pinnacle, 35 mm, right half, SPI |
 | Lighting | 52 per-key RGB LEDs per half (WS2812) |
 | Link between halves | Full-duplex serial |
+| Firmware | QMK with VIA (protocol 12), not Vial |
 | USB ID | `AFC5:BFC5` |

@@ -38,6 +38,7 @@ Things to know (details in the [Cirque guide](../46_cirque/README.md)):
 - **VIA can't change the trackpad.** Its behaviour is set in the firmware.
 - **Each half stores its own keymap.** The keymap comes from whichever half the USB cable is plugged into.
 - The DPI, Sniping and Drag-scroll keys in VIA's **CUSTOM** tab have no handlers in the source code in this folder.
+- Lighting keys, per-layer knobs, shortcuts without macros and how to avoid getting stuck on a layer are covered in [Tips](../46_cirque/README.md#tips) and [Changing the lighting from the keyboard](../46_cirque/README.md#changing-the-lighting-from-the-keyboard).
 - On Linux, add a udev rule so the browser can reach the keyboard. Use the IDs for this version:
 
   ```
